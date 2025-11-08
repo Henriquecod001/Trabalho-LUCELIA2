@@ -1,0 +1,248 @@
+/* Fonte geral */
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background-color: #f9fafb;
+}
+
+/* Body como flex container */
+body {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar lateral */
+.agendamento-sidebar {
+  width: 220px;
+  background-color: #1f2937;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  padding: 30px 0;
+  box-shadow: 2px 0 8px rgba(0,0,0,0.2);
+  flex-shrink: 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+}
+
+.agendamento-sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 0 25px;
+  margin-bottom: 40px;
+}
+
+.agendamento-sidebar-header .logo-icon {
+  font-size: 1.5rem;
+}
+
+.agendamento-sidebar-header .logo-text {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: white;
+}
+
+.agendamento-sidebar a {
+  color: #cbd5e1;
+  text-decoration: none;
+  padding: 15px 25px;
+  display: block;
+  font-weight: 500;
+  border-left: 4px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.agendamento-sidebar a:hover,
+.agendamento-sidebar a.active {
+  background-color: #374151;
+  color: #fff;
+  border-left: 4px solid #3B82F6;
+}
+
+/* Conteúdo principal */
+.agendamento-main {
+  margin-left: 220px; /* desloca para a direita da sidebar */
+  flex: 1;
+  display: flex;
+  justify-content: center; /* centraliza horizontalmente */
+  align-items: flex-start; /* topo da tela */
+  padding: 40px;
+  box-sizing: border-box;
+}
+
+/* Wrapper do card */
+.agendamento-card-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  width: 100%;
+  max-width: 600px; /* largura máxima do card */
+}
+
+/* Card do formulário */
+.agendamento-card {
+  background-color: #ffffff;
+  padding: 30px 25px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.agendamento-card h1 {
+  margin: 0;
+  color: #1f2937;
+  text-align: center;
+  font-size: 1.6rem;
+}
+
+/* Formulário */
+.agendamento-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+}
+
+.agendamento-form label {
+  font-weight: 500;
+  color: #1f2937;
+}
+
+.agendamento-form input, 
+.agendamento-form select {
+  width: 100%;
+  padding: 7px 11px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+}
+
+.agendamento-form input:focus, 
+.agendamento-form select:focus {
+  outline: none;
+  border-color: #3B82F6;
+  box-shadow: 0 0 5px rgba(59,130,246,0.3);
+}
+
+.agendamento-form button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background-color: #3B82F6;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.agendamento-form button:hover {
+  background-color: #2563eb;
+}
+
+/* Footer */
+.agendamento-footer {
+   background-color: #1f2937;
+  color: white;
+  text-align: center;
+  padding: 1rem;
+  border-radius: 0 0 12px 12px;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: auto;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  body {
+    flex-direction: column;
+  }
+
+  .agendamento-sidebar {
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-around;
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .agendamento-sidebar-header {
+    display: none;
+  }
+
+  .agendamento-sidebar a {
+    padding: 10px 15px;
+    border-left: none;
+    border-bottom: 2px solid transparent;
+  }
+
+  .agendamento-sidebar a:hover,
+  .agendamento-sidebar a.active {
+    border-left: none;
+    border-bottom: 2px solid #3B82F6;
+  }
+
+  .agendamento-main {
+    margin-left: 0;
+    padding: 20px;
+    align-items: center; /* centraliza o card verticalmente em telas pequenas */
+  }
+
+  .agendamento-card-wrapper {
+    width: 100%;
+  }
+
+  .agendamento-card {
+    width: 100%;
+  }
+
+  .agendamento-footer {
+      background-color: #1f2937;
+  color: white;
+  text-align: center;
+  padding: 1rem;
+  border-radius: 0 0 12px 12px;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: auto;
+  }
+
+  .navio-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.95rem;
+}
+
+.navio-table th, .navio-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.navio-table th {
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.navio-table.green th { color: #10B981; }
+.navio-table.blue th { color: #3B82F6; }
+.navio-table.purple th { color: #6D28D9; }
+.navio-table.red th { color: #EF4444; }
+
+.navio-table tr:hover {
+  background-color: #f3f4f6;
+  transition: 0.2s;
+}
+
+
+
+}

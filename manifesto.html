@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Manifesto e Alocação</title>
+  <link rel="stylesheet" href="styles-agendamento.css" />
+  <style>
+    .form-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+    .form-group{flex:1;min-width:160px;display:flex;flex-direction:column;gap:6px}
+    label{font-weight:600;color:#1f2937}
+    input,select,textarea{padding:8px;border-radius:8px;border:1px solid #d1d5db;font-size:0.95rem}
+    textarea{min-height:80px;resize:vertical}
+    .summary-card{background:#fff;padding:16px;border-radius:10px;box-shadow:0 6px 15px rgba(0,0,0,0.06)}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    .btn{padding:10px 14px;border-radius:8px;border:none;font-weight:600;cursor:pointer}
+    .btn-primary{background:#3B82F6;color:#fff}
+    .btn-success{background:#10B981;color:#fff}
+    .btn-danger{background:#ef4444;color:#fff}
+    .muted{color:#6b7280;font-size:0.95rem}
+    .empty{padding:18px;text-align:center;color:#6b7280}
+  </style>
+</head>
+<body>
+  <div class="agendamento-sidebar">
+    <div class="agendamento-sidebar-header">
+      <span class="logo-icon">⚓</span>
+      <span class="logo-text">Terminal Marítimo</span>
+    </div>
+    <a href="index.html">Início</a>
+    <a href="agendamento.html">Agendamento</a>
+    <a href="agendados.html">Agendados</a>
+    <a href="operacao.html">Em Operação</a>
+    <a href="concluidas.html">Concluídos</a>
+    <a href="atrasos.html" class="active">Atrasos</a>
+  </div>
+
+  <div class="agendamento-main">
+    <div class="agendamento-card-wrapper">
+      <div class="agendamento-card">
+        <h2>Manifesto e Alocação</h2>
+
+        <div style="display:flex;gap:20px;flex-wrap:wrap;">
+          <div style="flex:1;min-width:320px">
+            <label for="navioSelect">Navio em Operação</label>
+            <select id="navioSelect">
+              <option value="">Selecione um navio</option>
+            </select>
+
+            <div id="selected-empty" class="empty" style="margin-top:12px">Selecione um navio para ver detalhes.</div>
+
+            <div id="details" style="margin-top:12px;display:none">
+              <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+                <div class="muted">ID: <span id="det-id"></span></div>
+                <div class="muted">Nome: <span id="det-nome"></span></div>
+                <div class="muted">ETA: <span id="det-eta"></span></div>
+                <div class="muted">Berço: <span id="det-berco"></span></div>
+                <div class="muted">Status: <span id="det-status"></span></div>
+              </div>
+
+              <div style="margin-top:12px">
+                <h3 style="margin:0 0 10px 0">Manifesto</h3>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="manifesto-descarregar">Contêineres a descarregar</label>
+                    <input id="manifesto-descarregar" type="number" min="0" />
+                  </div>
+                  <div class="form-group">
+                    <label for="manifesto-carregar">Contêineres a carregar</label>
+                    <input id="manifesto-carregar" type="number" min="0" />
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="manifesto-perigosas">Cargas perigosas (qtd)</label>
+                    <input id="manifesto-perigosas" type="number" min="0" />
+                  </div>
+                  <div class="form-group">
+                    <label for="manifesto-obs">Observações</label>
+                    <textarea id="manifesto-obs"></textarea>
+                  </div>
+                </div>
+                <div style="margin-top:8px">
+                  <button id="btnSalvarManifesto" class="btn btn-primary">Salvar Manifesto</button>
+                </div>
+              </div>
+
+              <div style="margin-top:20px">
+                <h3 style="margin:0 0 10px 0">Alocação</h3>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="alocacao-guindastes">Guindastes (ex: G-02,G-05)</label>
+                    <input id="alocacao-guindastes" type="text" />
+                  </div>
+                  <div class="form-group">
+                    <label for="alocacao-empilhadeiras">Empilhadeiras (ex: E-10,E-12)</label>
+                    <input id="alocacao-empilhadeiras" type="text" />
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="alocacao-estivadores">Estivadores (qtd)</label>
+                    <input id="alocacao-estivadores" type="number" min="0" />
+                  </div>
+                  <div class="form-group">
+                    <label for="alocacao-operadores">Operadores (qtd)</label>
+                    <input id="alocacao-operadores" type="number" min="0" />
+                  </div>
+                </div>
+                <div style="margin-top:8px">
+                  <button id="btnConfirmarAlocacao" class="btn btn-success">Confirmar Alocação e Gerar Tarefas</button>
+                  <button id="btnConcluirOperacao" class="btn btn-primary">Concluir Operação</button>
+                  <button id="btnMarcarAtrasado" class="btn btn-danger">Marcar Atrasado</button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <div style="width:360px">
+            <div class="summary-card" id="summary">
+              <h3 style="margin:0 0 10px 0">Resumo do Navio</h3>
+              <div id="summary-content" class="muted">Nenhum navio selecionado.</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <footer class="agendamento-footer">
+        <p>© 2025 Sistema Portuário. Todos os direitos reservados.</p>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    const navioSelect=document.getElementById('navioSelect');
+    const selectedEmpty=document.getElementById('selected-empty');
+    const details=document.getElementById('details');
+    const detId=document.getElementById('det-id');
+    const detNome=document.getElementById('det-nome');
+    const detEta=document.getElementById('det-eta');
+    const detBerco=document.getElementById('det-berco');
+    const detStatus=document.getElementById('det-status');
+    const manifestoDescarregar=document.getElementById('manifesto-descarregar');
+    const manifestoCarregar=document.getElementById('manifesto-carregar');
+    const manifestoPerigosas=document.getElementById('manifesto-perigosas');
+    const manifestoObs=document.getElementById('manifesto-obs');
+    const alocGuindastes=document.getElementById('alocacao-guindastes');
+    const alocEmpilh=document.getElementById('alocacao-empilhadeiras');
+    const alocEstiv=document.getElementById('alocacao-estivadores');
+    const alocOper=document.getElementById('alocacao-operadores');
+    const btnSalvarManifesto=document.getElementById('btnSalvarManifesto');
+    const btnConfirmarAlocacao=document.getElementById('btnConfirmarAlocacao');
+    const btnConcluirOperacao=document.getElementById('btnConcluirOperacao');
+    const btnMarcarAtrasado=document.getElementById('btnMarcarAtrasado');
+    const summaryContent=document.getElementById('summary-content');
+
+    function loadNavios(){
+      const navios=JSON.parse(localStorage.getItem('naviosAgendados'))||[];
+      navioSelect.innerHTML='<option value="">Selecione um navio</option>';
+      navios.filter(n=>n.status==='Em operação').forEach(n=>{
+        const opt=document.createElement('option');
+        opt.value=n.id;
+        opt.textContent=`${n.id} — ${n.nome}`;
+        navioSelect.appendChild(opt);
+      });
+      handleSelectChange();
+    }
+
+    function getNavios(){return JSON.parse(localStorage.getItem('naviosAgendados'))||[]}
+    function saveNavios(arr){localStorage.setItem('naviosAgendados',JSON.stringify(arr))}
+
+    function handleSelectChange(){
+      const id=navioSelect.value;
+      if(!id){selectedEmpty.style.display='block';details.style.display='none';summaryContent.textContent='Nenhum navio selecionado.';return}
+      selectedEmpty.style.display='none';details.style.display='block';
+      const navios=getNavios();
+      const navio=navios.find(n=>n.id===id);
+      if(!navio)return;
+      detId.textContent=navio.id||'';
+      detNome.textContent=navio.nome||'';
+      detEta.textContent=navio.eta?new Date(navio.eta).toLocaleString('pt-BR'):'';
+      detBerco.textContent=navio.berco||'';
+      detStatus.textContent=navio.status||'';
+      manifestoDescarregar.value=navio.manifesto?.descarregar||'';
+      manifestoCarregar.value=navio.manifesto?.carregar||'';
+      manifestoPerigosas.value=navio.manifesto?.perigosas||'';
+      manifestoObs.value=navio.manifesto?.obs||'';
+      alocGuindastes.value=(navio.alocacao?.guindastes||[]).join(',');
+      alocEmpilh.value=(navio.alocacao?.empilhadeiras||[]).join(',');
+      alocEstiv.value=navio.alocacao?.estivadores||'';
+      alocOper.value=navio.alocacao?.operadores||'';
+      renderSummary(navio);
+    }
+
+    function renderSummary(n){
+      const m=n.manifesto||{};
+      const a=n.alocacao||{};
+      summaryContent.innerHTML=`
+        <div><strong>${n.nome} (${n.id})</strong></div>
+        <div>ETA: ${n.eta?new Date(n.eta).toLocaleString('pt-BR'):'—'}</div>
+        <div style="margin-top:8px"><strong>Manifesto</strong></div>
+        <div>Descarregar: ${m.descarregar||0}</div>
+        <div>Carregar: ${m.carregar||0}</div>
+        <div>Cargas perigosas: ${m.perigosas||0}</div>
+        <div style="margin-top:8px"><strong>Alocação</strong></div>
+        <div>Guindastes: ${ (a.guindastes||[]).join(',') || '—' }</div>
+        <div>Empilhadeiras: ${ (a.empilhadeiras||[]).join(',') || '—' }</div>
+        <div>Estivadores: ${a.estivadores||0}</div>
+        <div>Operadores: ${a.operadores||0}</div>
+      `;
+    }
+
+    navioSelect.addEventListener('change',handleSelectChange);
+
+    btnSalvarManifesto.addEventListener('click',()=>{
+      const id=navioSelect.value; if(!id) return;
+      const navios=getNavios(); const index=navios.findIndex(n=>n.id===id); if(index<0) return;
+      navios[index].manifesto={descarregar: Number(manifestoDescarregar.value)||0,carregar:Number(manifestoCarregar.value)||0,perigosas:Number(manifestoPerigosas.value)||0,obs:manifestoObs.value||''};
+      saveNavios(navios); handleSelectChange(); alert('Manifesto salvo.');
+    });
+
+    btnConfirmarAlocacao.addEventListener('click',()=>{
+      const id=navioSelect.value; if(!id) return;
+      const navios=getNavios(); const index=navios.findIndex(n=>n.id===id); if(index<0) return;
+      const guind=alocGuindastes.value.split(',').map(s=>s.trim()).filter(Boolean);
+      const emp=alocEmpilh.value.split(',').map(s=>s.trim()).filter(Boolean);
+      navios[index].alocacao={guindastes:guind,empilhadeiras:emp,estivadores:Number(alocEstiv.value)||0,operadores:Number(alocOper.value)||0};
+      saveNavios(navios); handleSelectChange(); alert('Alocação confirmada e tarefas geradas.');
+    });
+
+    btnConcluirOperacao.addEventListener('click',()=>{
+      const id=navioSelect.value; if(!id) return;
+      const navios=getNavios(); const index=navios.findIndex(n=>n.id===id); if(index<0) return;
+      navios[index].status='Concluído'; saveNavios(navios); window.location.href='concluidas.html';
+    });
+
+    btnMarcarAtrasado.addEventListener('click',()=>{
+      const id=navioSelect.value; if(!id) return;
+      const navios=getNavios(); const index=navios.findIndex(n=>n.id===id); if(index<0) return;
+      navios[index].status='Atrasado'; saveNavios(navios); window.location.href='atrasos.html';
+    });
+
+    loadNavios();
+    window.addEventListener('storage',loadNavios);
+  </script>
+</body>
+</html>

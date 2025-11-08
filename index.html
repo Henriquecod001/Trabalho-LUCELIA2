@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terminal Marítimo - Home</title>
+  <link rel="stylesheet" href="styles-home.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="home-container">
+    <div class="home-sidebar">
+      <div class="home-sidebar-header">
+        <span class="logo-icon">⚓</span>
+        <span class="logo-text">Terminal Marítimo</span>
+      </div>
+      <a href="index.html" class="active">Início</a>
+      <a href="agendamento.html">Agendamento</a>
+      <a href="manifesto.html">Manifesto e Alocação</a>
+    </div>
+
+    <div class="home-main-content">
+      <div class="home-card introduction">
+        <h1>Bem-vindo ao Terminal Marítimo</h1>
+        <p>Este sistema permite acompanhar o status dos navios, realizar agendamentos e consultar manifestos de forma prática e organizada.</p>
+      </div>
+
+      <div class="home-card status-board">
+        <h2>Status das Operações</h2>
+        <div class="status-grid">
+
+          <div class="status-item ready" onclick="location.href='agendados.html'">
+            <div class="status-content">
+              <h3>Navios Agendados</h3>
+              <div class="status-value" id="count-agendados">0</div>
+              <p class="status-label">navios</p>
+            </div>
+          </div>
+
+          <div class="status-item in-progress" onclick="location.href='operacao.html'">
+            <div class="status-content">
+              <h3>Em Operação</h3>
+              <div class="status-value" id="count-operacao">0</div>
+              <p class="status-label">navios</p>
+            </div>
+          </div>
+
+          <div class="status-item completed" onclick="location.href='concluidas.html'">
+            <div class="status-content">
+              <h3>Operações Concluídas</h3>
+              <div class="status-value" id="count-concluidos">0</div>
+              <p class="status-label">navios</p>
+            </div>
+          </div>
+
+          <div class="status-item alert" onclick="location.href='atrasos.html'">
+            <div class="status-content">
+              <h3>Atrasos</h3>
+              <div class="status-value" id="count-atrasos">0</div>
+              <p class="status-label">navios</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function atualizarCards() {
+      const navios = JSON.parse(localStorage.getItem('naviosAgendados')) || [];
+
+      const agendados = navios.filter(n => n.status === 'Confirmado').length;
+      const operacao = navios.filter(n => n.status === 'Em operação').length;
+      const concluidos = navios.filter(n => n.status === 'Concluído').length;
+      const atrasados = navios.filter(n => n.status === 'Atrasado').length;
+
+      const elAgendados = document.getElementById('count-agendados');
+      const elOperacao = document.getElementById('count-operacao');
+      const elConcluidos = document.getElementById('count-concluidos');
+      const elAtrasos = document.getElementById('count-atrasos');
+
+      if (elAgendados) elAgendados.textContent = agendados;
+      if (elOperacao) elOperacao.textContent = operacao;
+      if (elConcluidos) elConcluidos.textContent = concluidos;
+      if (elAtrasos) elAtrasos.textContent = atrasados;
+    }
+
+    atualizarCards();
+    window.addEventListener('storage', atualizarCards);
+  </script>
+
+</body>
+</html>

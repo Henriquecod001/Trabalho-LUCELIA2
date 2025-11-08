@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Navios em Operação</title>
+  <link rel="stylesheet" href="styles-agendamento.css">
+  <style>
+    .btn-acao{border:none;color:white;padding:6px 10px;border-radius:6px;cursor:pointer;margin:2px}
+    .btn-editar{background-color:#3b82f6}
+    .btn-salvar{background-color:#10b981}
+    select.editavel{padding:4px;border-radius:4px;border:1px solid #ccc}
+  </style>
+</head>
+<body>
+  <div class="agendamento-sidebar">
+    <div class="agendamento-sidebar-header">
+      <span class="logo-icon">⚓</span>
+      <span class="logo-text">Terminal Marítimo</span>
+    </div>
+    <a href="index.html">Início</a>
+    <a href="agendamento.html" class="active">Agendamento</a>
+    <a href="manifesto.html">Manifesto e Alocação</a>
+  </div>
+  <div class="agendamento-main">
+    <div class="agendamento-card-wrapper">
+      <div class="agendamento-card">
+        <h2 style="color:#3B82F6;">Navios em Operação</h2>
+        <table class="navio-table blue">
+          <thead><tr><th>ID</th><th>Nome</th><th>ETA</th><th>Berço</th><th>Status</th><th>Ações</th></tr></thead>
+          <tbody id="tabela-navios"></tbody>
+        </table>
+      </div>
+      <footer class="agendamento-footer"><p>© 2025 Sistema Portuário. Todos os direitos reservados.</p></footer>
+    </div>
+  </div>
+  <script>
+    const tabela=document.getElementById('tabela-navios')
+    let navios=JSON.parse(localStorage.getItem('naviosAgendados'))||[]
+    function renderTabela(){
+      tabela.innerHTML=''
+      const filtrados=navios.filter(n=>n.status==='Em operação')
+      if(filtrados.length===0){tabela.innerHTML='<tr><td colspan="6" style="text-align:center;color:#6b7280;">Nenhum navio em operação.</td></tr>';return}
+      filtrados.forEach((navio,index)=>{
+        const i=navios.indexOf(navio)
+        const row=document.createElement('tr')
+        row.innerHTML=`
+          <td>${navio.id}</td><td>${navio.nome}</td>
+          <td>${new Date(navio.eta).toLocaleString('pt-BR')}</td>
+          <td>${navio.berco}</td><td>${navio.status}</td>
+          <td><button class="btn-acao btn-editar" data-index="${i}">Editar</button></td>`
+        tabela.appendChild(row)
+      })
+    }
+    tabela.addEventListener('click',e=>{
+      const i=e.target.dataset.index
+      if(e.target.classList.contains('btn-editar')) editar(i)
+      if(e.target.classList.contains('btn-salvar')) salvar(i)
+    })
+    function editar(i){
+      const n=navios[i]
+      const row=tabela.querySelector(`[data-index="${i}"]`).closest('tr')
+      row.innerHTML=`
+        <td>${n.id}</td><td>${n.nome}</td>
+        <td>${new Date(n.eta).toLocaleString('pt-BR')}</td>
+        <td>${n.berco}</td>
+        <td><select class="editavel"><option>Confirmado</option><option selected>Em operação</option><option>Concluído</option><option>Atrasado</option></select></td>
+        <td><button class="btn-acao btn-salvar" data-index="${i}">Salvar</button></td>`
+    }
+    function salvar(i){
+      const select=tabela.querySelector(`[data-index="${i}"]`).closest('tr').querySelector('select')
+      navios[i].status=select.value
+      localStorage.setItem('naviosAgendados',JSON.stringify(navios))
+      renderTabela()
+    }
+    renderTabela()
+  </script>
+</body>
+</html>

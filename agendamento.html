@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agendamento de Navios</title>
+  <link rel="stylesheet" href="styles-agendamento.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="agendamento-sidebar">
+    <div class="agendamento-sidebar-header">
+      <span class="logo-icon">⚓</span>
+      <span class="logo-text">Terminal Marítimo</span>
+    </div>
+    <a href="index.html">Início</a>
+    <a href="agendamento.html" class="active">Agendamento</a>
+    <a href="manifesto.html">Manifesto e Alocação</a>
+  </div>
+
+  <div class="agendamento-main">
+    <div class="agendamento-card-wrapper">
+      <div class="agendamento-card">
+        <h1>Agendamento de Navios</h1>
+        <form class="agendamento-form">
+          <label for="navio-nome">Nome do Navio:</label>
+          <input type="text" id="navio-nome" name="navio-nome" required>
+
+          <label for="navio-id">ID do Navio:</label>
+          <input type="text" id="navio-id" name="navio-id" required>
+
+          <label for="eta">ETA (Data e Hora):</label>
+          <input type="datetime-local" id="eta" name="eta" required>
+
+          <label for="berco">Berço de Atracação:</label>
+          <input type="number" id="berco" name="berco" required>
+
+          <button type="submit">Salvar Agendamento</button>
+        </form>
+      </div>
+
+      <footer class="agendamento-footer">
+        <p>© 2025 Sistema Portuário. Todos os direitos reservados.</p>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    const form = document.querySelector('.agendamento-form');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nome = document.getElementById('navio-nome').value.trim();
+      const id = document.getElementById('navio-id').value.trim();
+      const eta = document.getElementById('eta').value;
+      const berco = document.getElementById('berco').value;
+      const novoNavio = { nome, id, eta, berco, status: 'Confirmado' };
+      const navios = JSON.parse(localStorage.getItem('naviosAgendados')) || [];
+      navios.push(novoNavio);
+      localStorage.setItem('naviosAgendados', JSON.stringify(navios));
+      alert('Navio agendado com sucesso!');
+      window.location.href = 'agendados.html';
+    });
+  </script>
+
+</body>
+</html>

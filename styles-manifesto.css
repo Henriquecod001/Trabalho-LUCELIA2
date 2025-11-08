@@ -1,0 +1,175 @@
+/* Body e layout principal */
+body {
+  display: flex;
+  min-height: 100vh;
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background-color: #f9fafb;
+}
+
+/* Sidebar lateral */
+.agendamento-sidebar {
+  width: 220px;
+  background-color: #1f2937;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  padding: 30px 0;
+  box-shadow: 2px 0 8px rgba(0,0,0,0.2);
+  flex-shrink: 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+}
+
+.agendamento-sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 0 25px;
+  margin-bottom: 40px;
+}
+
+.agendamento-sidebar-header .logo-icon {
+  font-size: 1.5rem;
+}
+
+.agendamento-sidebar-header .logo-text {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: white;
+}
+
+.agendamento-sidebar a {
+  color: #cbd5e1;
+  text-decoration: none;
+  padding: 15px 25px;
+  display: block;
+  font-weight: 500;
+  border-left: 4px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.agendamento-sidebar a:hover,
+.agendamento-sidebar a.active {
+  background-color: #374151;
+  color: #fff;
+  border-left: 4px solid #3B82F6;
+}
+
+/* Conteúdo principal */
+.agendamento-main {
+  margin-left: 220px;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  padding: 40px;
+  box-sizing: border-box;
+}
+
+/* Wrapper dos cards - dashboard layout */
+.agendamento-card-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  justify-content: center; /* centraliza horizontalmente */
+  width: 100%;
+  max-width: 1200px;
+}
+
+/* Cards */
+.agendamento-card {
+  background-color: #ffffff;
+  padding: 25px 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  flex: 1 1 300px; /* mínimo 300px, flexível */
+  max-width: 380px;
+}
+
+.agendamento-card h2 {
+  margin-bottom: 15px;
+}
+
+/* Botões */
+.agendamento-form-button {
+  margin-top: 20px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  background-color: #3B82F6;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.agendamento-form-button:hover {
+  background-color: #2563eb;
+}
+
+/* Footer */
+.agendamento-footer {
+  background-color: #1f2937;
+  color: white;
+  text-align: center;
+  padding: 1.2rem 20px;
+  border-radius: 12px 12px 0 0;
+  width: 100%;
+  margin-top: 20px;
+}
+
+/* Responsividade */
+@media (max-width: 1024px) {
+  .agendamento-card-wrapper {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    flex-direction: column;
+  }
+
+  .agendamento-sidebar {
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-around;
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .agendamento-sidebar-header {
+    display: none;
+  }
+
+  .agendamento-sidebar a {
+    padding: 10px 15px;
+    border-left: none;
+    border-bottom: 2px solid transparent;
+  }
+
+  .agendamento-sidebar a:hover,
+  .agendamento-sidebar a.active {
+    border-left: none;
+    border-bottom: 2px solid #3B82F6;
+  }
+
+  .agendamento-main {
+    margin-left: 0;
+    padding: 20px;
+  }
+
+  .agendamento-card-wrapper {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .agendamento-card {
+    max-width: 100%;
+  }
+}
